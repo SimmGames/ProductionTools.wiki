@@ -1,4 +1,6 @@
 # About
+[To-Do](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#to-do) | [Manual](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#manual) | [Scripting API](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-Systemt#scripting-api)
+
 The Dialogue System is a GraphView based Dialogue Editor and Storage system. 
 
 It includes a graph to create the flow of dialogue trees and a way to read and step through the tree.
