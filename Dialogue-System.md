@@ -9,7 +9,7 @@ The tree is composed of Nodes. There's a handful of basic nodes built in that ca
 
 The nodes also allow for custom C# code for Condition checking and straight-up script. You can then use the in-editor compiler to check your work.
 
-The Dialogue Graph can be opened in **Window>Dialogue System>Dialogue Graph**. Here you can do all of the dialogue editing you need.
+The Dialogue Graph can be opened in **Window\>Dialogue System\>Dialogue Graph**. Here you can do all of the dialogue editing you need.
 
 ![Dialogue Graph Screenshot](https://raw.githubusercontent.com/SimmGames/ProductionTools/main/Wiki/DialogueSystem/DialogueGraph.png)
 
@@ -164,7 +164,7 @@ The script will start from the Start Node and will go through and pick the next 
 | DialogueText | string | The Dialogue Text of the Current Node |
 | Character | string | The Character Text of the Current Node |
 | AudioFile | string | The Audio File text of the Current Node |
-| DialogueOptions | Dictionary<string, string> | A Dictionary of dialogue options with the Key as the Option Text and the Value as the Option GUID. The GUID will need to be returned later to proceed through a choice |
+| DialogueOptions | Dictionary<string, string\> | A Dictionary of dialogue options with the Key as the Option Text and the Value as the Option GUID. The GUID will need to be returned later to proceed through a choice |
 | InConversation | bool | When a conversation this will be true. When a conversation has reached its end, this will return false |
 
 ### Public Methods
@@ -186,7 +186,7 @@ The Node Data will store all of the data about the nodes themselves. If you want
 | Guid | string | The GUID of the Node |
 | Position | Vector2 | A x,y position of the node for the Dialogue Graph. This isn't used at runtime |
 | Type | NodeType | The type of node this data is for |
-| TextFields | Dictionary<string, string> | This is a list of all the text fields attached to the node. Make sure you run DeSerialize() if you're accessing this data since it's not stored as a Dictionary in the Dialogue Asset. The first value is the Field Name and the second is the Field Value |
+| TextFields | Dictionary<string, string\> | This is a list of all the text fields attached to the node. Make sure you run DeSerialize() if you're accessing this data since it's not stored as a Dictionary in the Dialogue Asset. The first value is the Field Name and the second is the Field Value |
 
 ### Public Methods
 | Method | Return Type | Description |
@@ -232,10 +232,10 @@ This is the actual Dialogue Asset used in the Dialogue Manager.
 | --- | --- | --- |
 | DialogueName | string | The name of the dialogue tree. This is also the name of the asset file |
 | EntryPointGUID | This is the entry point's GUID that can be used to figure out what nodes come next |
-| NodeLinks | List<NodeLinkData> | A list of all the node links in the tree |
-| Nodes | List<NodeData> | A list of all of the nodes in the tree |
+| NodeLinks | List<NodeLinkData\> | A list of all the node links in the tree |
+| Nodes | List<NodeData\> | A list of all of the nodes in the tree |
 
 ## Editor Scripts
 The following scripts are only run in the Unity Editor. It is recommended not to mess with these scripts too much.
 
-This section is currently unavailable. More expandability will be added later. 
+This section is currently unavailable. More expandability will be added later.
