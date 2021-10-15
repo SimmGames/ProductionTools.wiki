@@ -231,7 +231,7 @@ This is the actual Dialogue Asset used in the Dialogue Manager.
 | Property | Return Type | Description |
 | --- | --- | --- |
 | DialogueName | string | The name of the dialogue tree. This is also the name of the asset file |
-| EntryPointGUID | This is the entry point's GUID that can be used to figure out what nodes come next |
+| EntryPointGUID | string | This is the entry point's GUID that can be used to figure out what nodes come next |
 | NodeLinks | List<NodeLinkData\> | A list of all the node links in the tree |
 | Nodes | List<NodeData\> | A list of all of the nodes in the tree |
 
