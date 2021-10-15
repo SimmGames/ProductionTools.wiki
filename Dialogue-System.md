@@ -14,9 +14,10 @@ The Dialogue Graph can be opened in **Window\>Dialogue System\>Dialogue Graph**.
 ![Dialogue Graph Screenshot](https://raw.githubusercontent.com/SimmGames/ProductionTools/main/Wiki/DialogueSystem/DialogueGraph.png)
 
 # To-Do
-- [ ]  Create Separate File to define Nodes [No Issue Linked](https://github.com/SimmGames/ProductionTools/issues)
-- [ ]  Add an End Node [No Issue Linked](https://github.com/SimmGames/ProductionTools/issues)
-- [ ]  Allow Node Clipboard Functions [No Issue Linked](https://github.com/SimmGames/ProductionTools/issues)
+- [ ]  Create Separate File to define Nodes [#13](https://github.com/SimmGames/ProductionTools/issues/13)
+- [ ]  Add an End Node [#14](https://github.com/SimmGames/ProductionTools/issues/14)
+- [ ]  Allow Node Clipboard Functions [#15](https://github.com/SimmGames/ProductionTools/issues/15)
+- [ ]  Update the Editor Only Script API
 
 ***
 
