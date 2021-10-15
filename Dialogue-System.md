@@ -22,7 +22,7 @@ The Dialogue Graph can be opened in **Window>Dialogue System>Dialogue Graph**. H
 
 # Manual
 
-## Table Of Contents
+### Table Of Contents
 * [Toolbar and Context Menu](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#toolbar-and-context-menu)
 * [Dialogue Manager](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#dialogue-manager)
 * [Nodes](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#nodes)
@@ -59,7 +59,7 @@ The Dialogue Manager is a MonoScript written to help you navigate the Dialogue S
 
 The only exposed field is to put in a Dialogue Tree. Please put in the same value you would on the Dialogue Graph.
 
-For details on how to integrate the Dialogue Manager, please see the [Scripting API](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#dialogue-manager-1) for it.
+For details on how to integrate the Dialogue Manager, please see the [Scripting API](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#dialoguemanager) for it.
 
 ## Nodes
 
@@ -136,4 +136,104 @@ An End Node will end the dialogue where you're at. All events will still run, bu
 
 # Scripting API
 
-## Dialogue Manager
+### Table of Contents
+* Runtime Scripts
+  * [DialogueManager](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#dialoguemanager)
+  * [NodeData](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#nodedata)
+  * [NodeLinkData](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#nodelinkdata)
+  * [NodeTypeEnum](https://github.com/SimmGames/ProductionTools/wiki/Dialogue-System#nodetypeenum)
+  
+## Runtime Scripts
+The following scripts will run during the runtime of the game. It is recommended not to mess with these scripts as they can corrupt your dialogue assets.
+
+## DialogueManager
+The dialogue manager is the front end of the dialogue system. From here you can utilize the dialogue asset built with the dialogue graph.
+
+The script will start from the Start Node and will go through and pick the next Chat/Dialogue node until it gets to the end of the tree.
+
+### Exposed Fields
+| Field | Return Type | Description |
+| --- | --- | --- |
+| DialogueName | string | The name of the Dialogue Asset to load from Resources/DialogueTrees. This is only exposed in Unity Editor | 
+
+### Public Properties
+| Property | Return Type | Description |
+| --- | --- | --- |
+| DialogueText | string | The Dialogue Text of the Current Node |
+| Character | string | The Character Text of the Current Node |
+| AudioFile | string | The Audio File text of the Current Node |
+| DialogueOptions | Dictionary<string, string> | A Dictionary of dialogue options with the Key as the Option Text and the Value as the Option GUID. The GUID will need to be returned later to proceed through a choice |
+| InConversation | bool | When a conversation this will be true. When a conversation has reached its end, this will return false |
+
+### Public Methods
+| Method | Return Type | Description |
+| --- | --- | --- |
+| StartConversation() | void | This will enable a conversation from the beginning while preserving the variables from the previous time it was run |
+| Reset() | void | This will reset a conversation and clearing all the previous variables in the process |
+| SetDialogue(DialogueContainer newDialogue) | void | Sets the working dialogue tree. This will overwrite the current one! |
+| Next(string optionGUID) | void | Gets ready for the next dialogue piece from the branch specified by the optionGuid. This is only run when you have a choice Guid to return |
+| Next() | void | Gets ready for the next dialogue piece. Only run when you don't have a Guid to return |
+| GetField(string fieldName)| string | Use this method to grab a text field of the current node that hasn't been predefined. |
+
+## NodeData
+The Node Data will store all of the data about the nodes themselves. If you want to use the TextFields Dictionary, you will have to un the DeSerialize() function first to make sure that the field is populated.
+
+### Public Properties
+| Property | Return Type | Description |
+| --- | --- | --- |
+| Guid | string | The GUID of the Node |
+| Position | Vector2 | A x,y position of the node for the Dialogue Graph. This isn't used at runtime |
+| Type | NodeType | The type of node this data is for |
+| TextFields | Dictionary<string, string> | This is a list of all the text fields attached to the node. Make sure you run DeSerialize() if you're accessing this data since it's not stored as a Dictionary in the Dialogue Asset. The first value is the Field Name and the second is the Field Value |
+
+### Public Methods
+| Method | Return Type | Description |
+| --- | --- | --- |
+| Serialize() | void | This encodes Textfields in internal fields to get serialized for storage. |
+| DeSerialize() | void | This decodes the internal fields into the TextFields Dictionary |
+
+## NodeLinkData
+
+This is the storage container for all of the links between nodes. All ports using this data are output ports. There is always only one input port for every node so those are ignored.
+
+### Public Properties
+| Property | Return Type | Description |
+| --- | --- | --- |
+| BaseNodeGuid | string | The GUID of the node this port belongs to |
+| PortName | string | The name/value inside of this port |
+| PortGuid | string | The GUID of this specific port |
+| Condition | string | The condition attached to this port. This string itself does not check the condition |
+| TargetNodeGuid | string | The Guid of the node that this port is pointing at |
+
+## NodeTypeEnum
+These are the different types of nodes there are. They are listed as flags but are generally not used as such.
+
+Note: Branch and Condition are the same value as they refer to the same type of node.
+
+| Enum | Value |
+| --- | --- |
+| Entry | 1 << 1 |
+| Dialogue | 1 << 2 |
+| Chat | 1 << 3 |
+| Variable | 1 << 4 |
+| Branch | 1 << 5 |
+| Condition | 1 << 5 |
+| Event | 1 << 6 |
+| Exit | 1 << 7 |
+| None| 0 |
+
+## DialogueContainer 
+This is the actual Dialogue Asset used in the Dialogue Manager.
+
+### Public Properties
+| Property | Return Type | Description |
+| --- | --- | --- |
+| DialogueName | string | The name of the dialogue tree. This is also the name of the asset file |
+| EntryPointGUID | This is the entry point's GUID that can be used to figure out what nodes come next |
+| NodeLinks | List<NodeLinkData> | A list of all the node links in the tree |
+| Nodes | List<NodeData> | A list of all of the nodes in the tree |
+
+## Editor Scripts
+The following scripts are only run in the Unity Editor. It is recommended not to mess with these scripts too much.
+
+This section is currently unavailable. More expandability will be added later. 
